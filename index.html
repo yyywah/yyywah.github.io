@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Open source contributions by yyywah in LLM inference, KV caching and distributed storage.">
+  <title>yyywah</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --text: #30363d; --head: #171b21; --muted: #636c76; --link: #0960b3; --rule: #d8dee4; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #101318; --text: #d3d9e0; --head: #f0f3f6; --muted: #a2abb5; --link: #80baff; --rule: #333c46; }
+    }
+    html:lang(zh) .en, html:lang(en) .zh { display: none; }
+    body {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 54px 25px 36px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.78 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow-wrap: break-word;
+    }
+    a, button { color: var(--link); text-decoration: none; }
+    a:hover, button:hover, summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    button { font: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+    h1, h2, h3, p, ul { margin: 0; }
+    h1, h2, h3 { line-height: 1.4; color: var(--head); font-weight: 650; }
+    h1 { font-size: 34px; letter-spacing: -.7px; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 18px; }
+    h3 a { color: inherit; }
+    h3 a:hover { color: var(--link); }
+    header, .title, footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+    nav { display: flex; gap: 20px; font-size: 15px; }
+    p { margin-top: 14px; }
+    .title { border-bottom: 1px solid var(--rule); padding-bottom: 9px; margin-top: 32px; }
+    small, summary, footer { font-size: 14px; color: var(--muted); font-weight: 400; }
+    .work { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
+    .work .refs { font-size: 14px; }
+    section p { margin-top: 5px; text-wrap: pretty; }
+    details h3 { margin-top: 15px; font-size: 16px; }
+    section { margin-top: 23px; }
+    ul { padding-left: 1.25em; margin-top: 7px; }
+    li { padding-left: 3px; margin: 5px 0; text-wrap: pretty; }
+    li::marker { font-size: .8em; color: var(--muted); }
+    .refs { white-space: nowrap; font: .92em ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    summary { width: fit-content; cursor: pointer; line-height: 1.9; }
+    details { margin-top: 22px; }
+    summary { color: var(--link); font-size: 15px; }
+    details ul { font-size: 15px; margin-top: 3px; }
+    footer { padding-top: 15px; border-top: 1px solid var(--rule); margin-top: 31px; }
+    @media (max-width: 560px) {
+      body { font-size: 15px; padding: 27px 20px; }
+      h1 { font-size: 29px; }
+      h2 { font-size: 20px; }
+      h3 { font-size: 18px; }
+      .work { display: block; }
+      .work .refs { font-size: 13px; }
+      nav { font-size: 14px; gap: 15px; }
+      .title { margin-top: 25px; }
+      small, footer { font-size: 13px; }
+      section { margin-top: 20px; }
+      li { padding-left: 0; margin: 8px 0; }
+      summary { line-height: 2.3; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>yyywah</h1>
+    <nav>
+      <a href="https://github.com/yyywah">GitHub</a>
+      <button id="language" lang="zh-CN" hidden>中文</button>
+    </nav>
+  </header>
+  <main>
+    <p class="zh">我是一名研三学生，关注大模型推理和分布式存储，尤其是 KV Cache 管理与缓存感知路由。</p>
+    <p class="en">I’m a third-year master’s student interested in LLM inference and distributed storage. My focus is on KV cache management and cache-aware routing.</p>
+
+    <div class="title">
+      <h2><span class="zh">开源贡献精选</span><span class="en">Open source highlights</span></h2>
+      <small><span class="zh">4 个项目，共 17 个已合并 PR</span><span class="en">17 merged PRs across 4 projects</span></small>
+    </div>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">跨副本前缀聚合</span><span class="en">Merging prefix hashes across replicas</span></h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5664">llm-d-router #5664</a></span>
+      </div>
+      <p class="zh">为聚合后的前缀哈希设置总量上限，轮流选取各副本的完整序列并去重。在 16 个副本输入相同的本地基准中，单次聚合耗时从 54.12&nbsp;μs 降至 15.32&nbsp;μs。</p>
+      <p class="en">I capped the total number of prefix hashes and deduplicated sequences across router replicas. In a local benchmark with 16 replicas reporting identical prefixes, merge time fell from 54.12 to 15.32&nbsp;μs.</p>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">路由副本优雅下线</span><span class="en">Graceful shutdown for router replicas</span></h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5817">llm-d-router #5817</a> <a href="https://github.com/llm-d/llm-d-router/pull/5929">#5929</a></span>
+      </div>
+      <p class="zh">让副本在处理完所有在途请求后再发送下线通知。其他副本收到通知后就能清除旧的负载信息，无需等待数据过期。</p>
+      <p class="en">I added a departure notification that a replica sends after its last in-flight request finishes. Peers can then remove its load from their totals without waiting for the data to expire.</p>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">减少端点筛选时的内存分配</span><span class="en">Fewer allocations during endpoint selection</span></h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5346">llm-d-router #5346</a></span>
+      </div>
+      <p class="zh">筛选推理端点时，通过只读视图访问模型列表，避免重复拷贝。在 512 个端点的本地基准中，每次筛选的内存分配次数从 1,034 降至 10。</p>
+      <p class="en">I used a read-only view to avoid copying each endpoint’s model list. In a local benchmark with 512 endpoints, allocations per screening call fell from 1,034 to 10.</p>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">回收并行下载的并发配额</span><span class="en">Preventing stalls after interrupted downloads</span></h3>
+        <span class="refs"><a href="https://github.com/juicedata/juicefs/pull/7989">JuiceFS #7989</a></span>
+      </div>
+      <p class="zh">文件复制中断后，未读的预取块仍会占用并发配额。我在关闭下载器时释放这些配额，避免重试和后续复制任务一直等待。</p>
+      <p class="en">After an interrupted copy, unread blocks could hold every download slot and block retries. I fixed the downloader to release those slots when it closes.</p>
+    </section>
+
+    <details>
+      <summary><span class="zh">其他 12 个已合并 PR</span><span class="en">Other merged PRs (12)</span></summary>
+      <h3><a href="https://github.com/llm-d/llm-d-router">llm-d-router</a></h3>
+      <ul>
+        <li><span class="zh">复用标量指标的存储槽，减少指标值变化时的内存分配</span><span class="en">Reuse scalar metric slots across scrapes</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5850">#5850</a></span></li>
+        <li><span class="zh">复用指标解析缓冲区，跳过未变化的标量写入</span><span class="en">Pool metrics readers and skip unchanged scalar writes</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5665">#5665</a></span></li>
+        <li><span class="zh">修复共享存储解码探测中将 SSE 心跳误判为数据的问题</span><span class="en">Count SSE data events rather than heartbeats in the decode probe</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5477">#5477</a></span></li>
+        <li><span class="zh">在服务发现更新时预筛选端点，复用分词器的候选列表</span><span class="en">Reuse tokenizer render candidates between discovery updates</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5475">#5475</a></span></li>
+        <li><span class="zh">按渲染服务 URL 去重，减少模型上下文长度的重复探测</span><span class="en">Probe each render URL once per model limit refresh</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5347">#5347</a></span></li>
+        <li><span class="zh">在加载配置时拒绝同一标签和操作符下相互冲突的指标条件</span><span class="en">Reject conflicting repeated label matchers when loading metrics config</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5312">#5312</a></span></li>
+        <li><span class="zh">兼容 SSE 数据前缀后不带空格的用量帧</span><span class="en">Handle SSE usage frames with or without a space after the data prefix</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5227">#5227</a></span></li>
+      </ul>
+      <h3><a href="https://github.com/juicedata/juicefs">JuiceFS</a></h3>
+      <ul>
+        <li><span class="zh">修复 Redis 批量克隆目录时遗漏特殊文件的问题</span><span class="en">Preserve special files when cloning directories in Redis</span> <span class="refs"><a href="https://github.com/juicedata/juicefs/pull/8019">#8019</a></span></li>
+        <li><span class="zh">按前缀过滤未完成的分片上传，避免截取短键时越界</span><span class="en">Filter pending uploads by prefix before trimming object keys</span> <span class="refs"><a href="https://github.com/juicedata/juicefs/pull/8020">#8020</a></span></li>
+        <li><span class="zh">修复启用 --sort-dir 时目录项排序错误的问题</span><span class="en">Correct directory entry ordering with --sort-dir</span> <span class="refs"><a href="https://github.com/juicedata/juicefs/pull/7979">#7979</a></span></li>
+      </ul>
+      <h3><a href="https://github.com/LMCache/LMCache">LMCache</a></h3>
+      <ul>
+        <li><span class="zh">限制 HF3FS 临时文件名长度，修复长缓存键写入失败的问题</span><span class="en">Bound HF3FS staging filenames so long cache keys can be written</span> <span class="refs"><a href="https://github.com/LMCache/LMCache/pull/7174">#7174</a></span></li>
+      </ul>
+      <h3><a href="https://github.com/kvcache-ai/Mooncake">Mooncake</a></h3>
+      <ul>
+        <li><span class="zh">为 Conductor 的 Python 安装包冒烟测试增加端口冲突重试</span><span class="en">Retry port collisions in the Conductor Python wheel smoke test</span> <span class="refs"><a href="https://github.com/kvcache-ai/Mooncake/pull/6292">#6292</a></span></li>
+      </ul>
+    </details>
+  </main>
+  <footer>
+    <span><span class="zh">更新于</span><span class="en">Updated</span> <time datetime="2026-12-23">2026-12-23</time></span>
+    <a href="https://github.com/search?q=author%3Ayyywah+is%3Apr+is%3Amerged+is%3Apublic&amp;type=pullrequests"><span class="zh">在 GitHub 查看全部合并记录</span><span class="en">All merged PRs on GitHub</span></a>
+  </footer>
+  <script>
+    const language = document.getElementById('language');
+    language.hidden = false;
+    language.addEventListener('click', () => {
+      const toEnglish = document.documentElement.lang !== 'en';
+      document.documentElement.lang = toEnglish ? 'en' : 'zh-CN';
+      language.lang = toEnglish ? 'zh-CN' : 'en';
+      language.textContent = toEnglish ? '中文' : 'English';
+    });
+  </script>
+</body>
+</html>
