@@ -81,7 +81,7 @@
 
     <div class="title">
       <h2><span class="zh">开源贡献精选</span><span class="en">Open source highlights</span></h2>
-      <small><span class="zh">4 个项目，共 17 个已合并 PR</span><span class="en">17 merged PRs across 4 projects</span></small>
+      <small><span class="zh">4 个项目，共 20 个已合并 PR</span><span class="en">20 merged PRs across 4 projects</span></small>
     </div>
 
     <section>
@@ -120,10 +120,21 @@
       <p class="en">After an interrupted copy, unread blocks could hold every download slot and block retries. I fixed the downloader to release those slots when it closes.</p>
     </section>
 
+    <section>
+      <div class="work">
+        <h3><span class="zh">前缀感知路由中的请求取消</span><span class="en">Handling cancellations in prefix-aware routing</span></h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5550">llm-d-router #5550</a></span>
+      </div>
+      <p class="zh">路由器在组批时移除已取消的请求，为新请求腾出空位，同时避免已取消的请求干扰前缀匹配。</p>
+      <p class="en">I updated the router to remove canceled requests from open batches, freeing their slots and preventing false prefix matches for the remaining requests.</p>
+    </section>
+
     <details>
-      <summary><span class="zh">其他 12 个已合并 PR</span><span class="en">Other merged PRs (12)</span></summary>
+      <summary><span class="zh">其他 14 个已合并 PR</span><span class="en">Other merged PRs (14)</span></summary>
       <h3><a href="https://github.com/llm-d/llm-d-router">llm-d-router</a></h3>
       <ul>
+        <li><span class="zh">将工具返回的图片纳入 token 估算，避免路由器跳过图像编码</span><span class="en">Count images in tool outputs so the router can select an encoder</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5774">#5774</a></span></li>
+        <li><span class="zh">补充跨副本同步器在空句柄和上下文取消时的关闭测试</span><span class="en">Test syncer shutdown with nil handles and canceled contexts</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5940">#5940</a></span></li>
         <li><span class="zh">复用标量指标的存储槽，减少指标值变化时的内存分配</span><span class="en">Reuse scalar metric slots across scrapes</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5850">#5850</a></span></li>
         <li><span class="zh">复用指标解析缓冲区，跳过未变化的标量写入</span><span class="en">Pool metrics readers and skip unchanged scalar writes</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5665">#5665</a></span></li>
         <li><span class="zh">修复共享存储解码探测中将 SSE 心跳误判为数据的问题</span><span class="en">Count SSE data events rather than heartbeats in the decode probe</span> <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/5477">#5477</a></span></li>
@@ -149,7 +160,7 @@
     </details>
   </main>
   <footer>
-    <span><span class="zh">更新于</span><span class="en">Updated</span> <time datetime="2026-12-23">2026-12-23</time></span>
+    <span><span class="zh">更新于</span><span class="en">Updated</span> <time datetime="2026-12-24">2026-12-24</time></span>
     <a href="https://github.com/search?q=author%3Ayyywah+is%3Apr+is%3Amerged+is%3Apublic&amp;type=pullrequests"><span class="zh">在 GitHub 查看全部合并记录</span><span class="en">All merged PRs on GitHub</span></a>
   </footer>
   <script>
