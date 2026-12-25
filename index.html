@@ -81,7 +81,7 @@
 
     <div class="title">
       <h2><span class="zh">开源贡献精选</span><span class="en">Open source highlights</span></h2>
-      <small><span class="zh">4 个项目，共 20 个已合并 PR</span><span class="en">20 merged PRs across 4 projects</span></small>
+      <small><span class="zh">4 个项目，共 22 个已合并 PR</span><span class="en">22 merged PRs across 4 projects</span></small>
     </div>
 
     <section>
@@ -91,6 +91,15 @@
       </div>
       <p class="zh">为聚合后的前缀哈希设置总量上限，轮流选取各副本的完整序列并去重。在 16 个副本输入相同的本地基准中，单次聚合耗时从 54.12&nbsp;μs 降至 15.32&nbsp;μs。</p>
       <p class="en">I capped the total number of prefix hashes and deduplicated sequences across router replicas. In a local benchmark with 16 replicas reporting identical prefixes, merge time fell from 54.12 to 15.32&nbsp;μs.</p>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">文件同步与备份恢复</span><span class="en">File sync and backup integrity</span></h3>
+        <span class="refs"><a href="https://github.com/juicedata/juicefs/pull/8109">JuiceFS #8109</a> <a href="https://github.com/juicedata/juicefs/pull/8110">#8110</a></span>
+      </div>
+      <p class="zh">我修复了同步命令解析 <code>--exclude='dt=2026/*'</code> 这类含等号的规则时可能误删文件的问题。二进制备份现在也会原样保留符号链接的目标，恢复时不会再把 <code>item%41</code> 误解码为 <code>itemA</code>。</p>
+      <p class="en">I fixed how JuiceFS parses filters like <code>--exclude='dt=2026/*'</code> so sync won’t delete excluded files. I also fixed binary backups to preserve symlink targets byte for byte. A link to <code>item%41</code> could previously point to <code>itemA</code> after a restore.</p>
     </section>
 
     <section>
@@ -160,7 +169,7 @@
     </details>
   </main>
   <footer>
-    <span><span class="zh">更新于</span><span class="en">Updated</span> <time datetime="2026-12-24">2026-12-24</time></span>
+    <span><span class="zh">更新于</span><span class="en">Updated</span> <time datetime="2026-12-25">2026-12-25</time></span>
     <a href="https://github.com/search?q=author%3Ayyywah+is%3Apr+is%3Amerged+is%3Apublic&amp;type=pullrequests"><span class="zh">在 GitHub 查看全部合并记录</span><span class="en">All merged PRs on GitHub</span></a>
   </footer>
   <script>
