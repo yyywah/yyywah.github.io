@@ -81,8 +81,17 @@
 
     <div class="title">
       <h2><span class="zh">开源贡献精选</span><span class="en">Open source highlights</span></h2>
-      <small><span class="zh">4 个项目，共 22 个已合并 PR</span><span class="en">22 merged PRs across 4 projects</span></small>
+      <small><span class="zh">4 个项目，共 23 个已合并 PR</span><span class="en">23 merged PRs across 4 projects</span></small>
     </div>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">前缀缓存部分命中时的负载估算</span><span class="en">Estimating load after partial cache hits</span></h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/6048">llm-d-router #6048</a></span>
+      </div>
+      <p class="zh">我让路由器根据前缀缓存上报的命中 token 数估算在途请求的负载。以 65 个输入 token 为例，命中 64 个时，路由器现在只计入剩下的 1 个，避免按整块 64 个计算。</p>
+      <p class="en">I updated the router to use the prefix cache’s token estimate when calculating in-flight load. When 64 of 65 input tokens hit the cache, the router now counts just the one remaining token instead of a full 64-token block.</p>
+    </section>
 
     <section>
       <div class="work">
