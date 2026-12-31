@@ -78,15 +78,23 @@
 
     <div class="title">
       <h2>Selected merged PRs</h2>
-      <small>26 merged PRs across 4 projects</small>
+      <small>28 merged PRs across 4 projects</small>
     </div>
 
     <section>
       <div class="work">
-        <h3>Estimating load after partial cache hits</h3>
-        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/6048">llm-d-router #6048</a></span>
+        <h3>Releasing proxy resources after a panic</h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/6504">llm-d-router #6504</a></span>
       </div>
-      <p>I updated the router to use the prefix cache’s token estimate when calculating in-flight load. When 64 of 65 input tokens hit the cache, the router now counts just the one remaining token instead of a full 64-token block.</p>
+      <p>A panic during an upload could leave the request body charged against the router’s shared memory budget. I fixed the proxy to release that reservation and record an internal error before the session closes. All 16 regression tests failed before the fix and passed afterward.</p>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3>Counting partial prefix hits</h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/pull/6048">llm-d-router #6048</a> <a href="https://github.com/llm-d/llm-d-router/pull/6379">#6379</a></span>
+      </div>
+      <p>I used the prefix cache’s token estimate to correct in-flight load and the time-to-first-token (TTFT) cache check. For a 65-token prompt with 64 cached tokens, the router now charges one token of work. In a separate batch, the TTFT check now counts two 12-token hits as 24 cached tokens instead of 128.</p>
     </section>
 
     <section>
@@ -177,6 +185,33 @@
 
     <section>
       <div class="work">
+        <h3>Choosing the fresher load report across replicas</h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/issues/6297">llm-d-router #6297</a></span>
+      </div>
+      <p>I simulated 16 million reads across four router replicas with network delays of 1–39 ms. Requiring a peer’s ORCA report to appear more than 10 ms newer cut the share of reads that selected an older peer report from 7.00% to 1.74%. On 0.98% of all reads, the new rule missed a newer report the original policy would have picked.</p>
+      <small>Open RFC · <a href="https://github.com/llm-d/llm-d-router/issues/6297#issuecomment-8207586434">Simulation results</a> · <a href="https://github.com/llm-d/llm-d-router/pull/6214">@sohom-cs adopted the 10 ms margin in draft PR #6214</a></small>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3>Reserving KV cache space before keys are known</h3>
+        <span class="refs"><a href="https://github.com/kvcache-ai/Mooncake/issues/6852">Mooncake #6852</a></span>
+      </div>
+      <p>I prototyped a way to reserve write buffers early and bind keys when transfers finish. In a loopback benchmark, the prototype cut write RPCs from 8,192 to 4,352 per round. Across 16 paired runs, the median change was a 16.4% gain in throughput and an 8.6% increase in batch P99 latency.</p>
+      <small>Open RFC</small>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3>Partial cache hits in KV transfers and traces</h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/issues/6370">llm-d-router #6370</a> <a href="https://github.com/llm-d/llm-d-router/issues/6489">#6489</a></span>
+      </div>
+      <p>I found two places where the router counted partial blocks as full. It requested a remote KV transfer when the peer’s lead was 2,016 cached tokens, below the 2,048-token threshold. In a separate test, the scheduling trace recorded 128 cached tokens for a batch containing only 24 tokens.</p>
+      <small>Open issues</small>
+    </section>
+
+    <section>
+      <div class="work">
         <h3>Periodic spikes in BatchPut tail latency</h3>
         <span class="refs"><a href="https://github.com/kvcache-ai/Mooncake/issues/6042">Mooncake #6042</a></span>
       </div>
@@ -195,15 +230,6 @@
 
     <section>
       <div class="work">
-        <h3>Comparing load reports across replicas</h3>
-        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/issues/6297">llm-d-router #6297</a></span>
-      </div>
-      <p>I proposed a way to evaluate ORCA report freshness and reproduced a timing error in the prototype. A network delay made a peer’s report from 200 ms appear newer than a local observation from 250 ms.</p>
-      <small>Open RFC</small>
-    </section>
-
-    <section>
-      <div class="work">
         <h3>BF16 weight errors in CPU MoE routing</h3>
         <span class="refs"><a href="https://github.com/vllm-project/vllm/issues/73866">vLLM #73866</a></span>
       </div>
@@ -212,7 +238,7 @@
     </section>
   </main>
   <footer>
-    <span>Updated <time datetime="2026-12-31">2026-12-31</time></span>
+    <span>Updated <time datetime="2027-01-01">2027-01-01</time></span>
     <a href="https://github.com/search?q=author%3Ayyywah+is%3Apr+is%3Amerged+is%3Apublic&amp;type=pullrequests">All merged PRs on GitHub</a>
   </footer>
 </body>
