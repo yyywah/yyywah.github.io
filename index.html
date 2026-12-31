@@ -71,6 +71,7 @@
   <header>
     <h1>yyywah</h1>
     <nav>
+      <a href="#issues">Issues</a>
       <a href="https://github.com/yyywah">GitHub</a>
       <button id="language" lang="zh-CN" hidden>中文</button>
     </nav>
@@ -80,7 +81,7 @@
     <p class="en">I’m a graduate student in software engineering. My interests include LLM inference and distributed storage, with a focus on KV cache management and cache-aware routing.</p>
 
     <div class="title">
-      <h2><span class="zh">开源贡献精选</span><span class="en">Open source highlights</span></h2>
+      <h2><span class="zh">已合并 PR 精选</span><span class="en">Selected merged PRs</span></h2>
       <small><span class="zh">4 个项目，共 26 个已合并 PR</span><span class="en">26 merged PRs across 4 projects</span></small>
     </div>
 
@@ -179,9 +180,54 @@
         <li><span class="zh">为 Conductor 的 Python 安装包冒烟测试增加端口冲突重试</span><span class="en">Retry port collisions in the Conductor Python wheel smoke test</span> <span class="refs"><a href="https://github.com/kvcache-ai/Mooncake/pull/6292">#6292</a></span></li>
       </ul>
     </details>
+
+    <div class="title" id="issues">
+      <h2><span class="zh">我提出的问题与方案</span><span class="en">Selected issues and proposals</span></h2>
+      <small><a href="https://github.com/search?q=author%3Ayyywah+is%3Aissue+is%3Apublic&amp;type=issues"><span class="zh">查看全部 Issue</span><span class="en">All my issues</span></a></small>
+    </div>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">BatchPut 的周期性尾延迟尖峰</span><span class="en">Periodic spikes in BatchPut tail latency</span></h3>
+        <span class="refs"><a href="https://github.com/kvcache-ai/Mooncake/issues/6042">Mooncake #6042</a></span>
+      </div>
+      <p class="zh">我在只写元数据的压测中发现，键数达到约 1.77 亿时，按秒统计的 BatchPut P99 延迟从约 8 ms 升至 327 ms。我发现多个分片在这段时间集中扩容，导致请求阻塞。</p>
+      <p class="en">In a metadata-only test, I traced a spike in BatchPut latency to several shards resizing their hash tables at once. At about 177 million keys, P99 latency in one-second windows rose from roughly 8 ms to 327 ms.</p>
+      <small><span class="zh">修复者</span><span class="en">Fixed by</span> <a href="https://github.com/kvcache-ai/Mooncake/pull/6502">@liulifox233 · PR #6502</a></small>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">短提示词命中缓存导致远程预填充被跳过</span><span class="en">A short cache hit could suppress remote prefill</span></h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/issues/5548">llm-d-router #5548</a></span>
+      </div>
+      <p class="zh">我构造了一个包含两条提示词的请求，长度分别为 1 和 64 个 token。即使端点只缓存了短提示词，路由器也会跳过长提示词所需的远程预填充。</p>
+      <p class="en">I paired a one-token prompt with a 64-token prompt in one request. Even when the endpoint had cached only the short prompt, the router skipped remote prefill for the 64 uncached tokens.</p>
+      <small><span class="zh">修复者</span><span class="en">Fixed by</span> <a href="https://github.com/llm-d/llm-d-router/pull/5556">@pingsutw · PR #5556</a></small>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">跨副本负载报告的新旧判断</span><span class="en">Comparing load reports across replicas</span></h3>
+        <span class="refs"><a href="https://github.com/llm-d/llm-d-router/issues/6297">llm-d-router #6297</a></span>
+      </div>
+      <p class="zh">我提出了评估 ORCA 负载报告时效性的方案，并在同步原型中复现了一个误判。网络延迟让 200 ms 时采集的远端报告看起来比 250 ms 时采集的本地报告更新。</p>
+      <p class="en">I proposed a way to evaluate ORCA report freshness and reproduced a timing error in the prototype. A network delay made a peer’s report from 200 ms appear newer than a local observation from 250 ms.</p>
+      <small><span class="zh">RFC 讨论中</span><span class="en">Open RFC</span></small>
+    </section>
+
+    <section>
+      <div class="work">
+        <h3><span class="zh">BF16 下的 MoE 路由权重偏差</span><span class="en">BF16 weight errors in CPU MoE routing</span></h3>
+        <span class="refs"><a href="https://github.com/vllm-project/vllm/issues/73866">vLLM #73866</a></span>
+      </div>
+      <p class="zh">我用 4 个 logits 复现了 vLLM 在 CPU 上的路由误差。路由器选对了两个专家，但权重之和为 1.0645，FP32 参考值为 0.9979。</p>
+      <p class="en">With four logits, I reproduced a case where vLLM’s CPU router selected the correct two experts but overestimated both weights. Their sum was 1.0645, compared with 0.9979 in FP32.</p>
+      <small><span class="zh">待解决</span><span class="en">Open issue</span></small>
+    </section>
   </main>
   <footer>
-    <span><span class="zh">更新于</span><span class="en">Updated</span> <time datetime="2026-12-30">2026-12-30</time></span>
+    <span><span class="zh">更新于</span><span class="en">Updated</span> <time datetime="2026-12-31">2026-12-31</time></span>
     <a href="https://github.com/search?q=author%3Ayyywah+is%3Apr+is%3Amerged+is%3Apublic&amp;type=pullrequests"><span class="zh">在 GitHub 查看全部合并记录</span><span class="en">All merged PRs on GitHub</span></a>
   </footer>
   <script>
